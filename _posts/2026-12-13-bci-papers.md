@@ -4,18 +4,18 @@ kind: List
 summary: "The research papers that moved brain-computer interfaces forward, from first cursor to real-time voice."
 ---
 
-Grouped by what they restored, oldest first within each group. Links go to the journal or PubMed.
+Grouped by what they restored, oldest first within each group. Links go to each paper on its journal.
 
 ## Foundations
 
-- [Brain–computer interfaces for communication and control](https://pubmed.ncbi.nlm.nih.gov/12048038/) — Wolpaw et al., Clinical Neurophysiology, 2002. The classic review that set out what a BCI is and what the field should aim for.
+- [Brain–computer interfaces for communication and control](https://doi.org/10.1016/S1388-2457%2802%2900057-3) — Wolpaw et al., Clinical Neurophysiology, 2002. The classic review that set out what a BCI is and what the field should aim for.
 - [Neural population dynamics during reaching](https://doi.org/10.1038/nature11129) — Churchland et al., Nature, 2012. Motor cortex as a dynamical system, which changed how decoders model neural activity.
 
 ## Moving and touching
 
 - [Neuronal ensemble control of prosthetic devices by a human with tetraplegia](https://doi.org/10.1038/nature04970) — Hochberg et al., Nature, 2006. The first BrainGate participant moves a cursor, opens email and works a prosthetic hand.
 - [Reach and grasp by people with tetraplegia using a neurally controlled robotic arm](https://doi.org/10.1038/nature11076) — Hochberg et al., Nature, 2012. Robotic reach and grasp; one participant drinks coffee by herself.
-- [High-performance neuroprosthetic control by an individual with tetraplegia](https://pubmed.ncbi.nlm.nih.gov/23253623/) — Collinger et al., The Lancet, 2013. Seven-degree-of-freedom control of a prosthetic arm after 13 weeks of training.
+- [High-performance neuroprosthetic control by an individual with tetraplegia](https://doi.org/10.1016/S0140-6736%2812%2961816-9) — Collinger et al., The Lancet, 2013. Seven-degree-of-freedom control of a prosthetic arm after 13 weeks of training.
 - [A brain-computer interface that evokes tactile sensations improves robotic arm control](https://doi.org/10.1126/science.abd0380) — Flesher et al., Science, 2021. Adding a sense of touch halves the time to grasp and move objects.
 - [Walking naturally after spinal cord injury using a brain–spine interface](https://doi.org/10.1038/s41586-023-06094-5) — Lorach et al., Nature, 2023. A digital bridge from brain to spinal cord lets a man with paralysis stand and walk.
 

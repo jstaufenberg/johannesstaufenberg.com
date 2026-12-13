@@ -49,6 +49,10 @@ A `##` subheading right above a list becomes a group label.
 - A film — One line about it.
 ```
 
+Each item gets a small icon from the site it links to, loaded live (Wait But Why's logo, Nature's, and so on).
+Papers linked through `doi.org` show their journal's icon (NEJM, Nature, Science, The Lancet…).
+To pick a different icon, add it as the link's title: `[Title](https://example.com "icon:otherdomain.com")`.
+
 ## Images
 
 1. Upload the image into the `images` folder (**Add file → Upload files**). JPG, PNG, WebP or SVG.

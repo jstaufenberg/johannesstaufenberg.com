@@ -126,6 +126,9 @@ td.d,th.d{text-align:right;padding-right:0}
 .art .lt{font-size:14px;line-height:1.5;margin:8px 0 32px}
 .art .lt td.t{width:32%}
 .art .lt td.g{padding-top:18px}
+.art .lt .it{display:flex;align-items:flex-start;gap:10px}
+.art .lt .fav{flex:none;width:16px;height:16px;margin-top:2.5px;border-radius:4px}
+.art .lt th:first-child{padding-left:26px}
 @media(max-width:640px){.art .lt thead{display:none}}
 @media(max-width:640px){.art .lt tr.li{display:block;padding:10px 0;border-bottom:1px solid var(--line)}.art .lt tr.li td{display:block;border:0;padding:0;width:auto}.art .lt td.s{margin-top:3px}}
 </style>
@@ -197,10 +200,29 @@ function fit(root){
 }
 // List posts: each bulleted list becomes rows like the home page.
 // "Item — note" splits into two columns; a subheading right above a list becomes its group label.
+// Small site icon for a list item, loaded live from the linked site.
+// Papers that link through doi.org show their journal's icon instead.
+// Override any icon in Markdown with a link title: [Title](url "icon:example.com")
+const JOURNALS = [["10.1016/S0140-6736","thelancet.com"],["10.1038/s41593","nature.com"],["10.1038","nature.com"],["10.1056","nejm.org"],["10.1126","science.org"],["10.2196","jmir.org"],["10.1016","sciencedirect.com"],["10.1371","plos.org"],["10.7554","elifesciences.org"],["10.1101","biorxiv.org"],["10.48550","arxiv.org"]];
+function iconFor(a){
+  if (!a) return "";
+  const t = a.getAttribute("title") || "";
+  if (t.startsWith("icon:")){ a.removeAttribute("title"); return t.slice(5).trim(); }
+  let u; try { u = new URL(a.href); } catch(e){ return ""; }
+  if (/(^|\.)doi\.org$/.test(u.hostname)){
+    const doi = decodeURIComponent(u.pathname.slice(1));
+    const j = JOURNALS.find(([pre]) => doi.startsWith(pre));
+    if (j) return j[1];
+  }
+  return u.hostname.replace(/^www\./, "");
+}
 function listRows(body){
   const split = li => {
+    const a = li.querySelector("a"), dom = iconFor(a);
     const h = li.innerHTML.trim(), m = h.match(/^(.*?)\s+(?:—|–|\|)\s+(.*)$/s);
-    return m ? [m[1], m[2]] : [h, ""];
+    const [x, y] = m ? [m[1], m[2]] : [h, ""];
+    const img = dom ? `<img class="fav" src="https://www.google.com/s2/favicons?domain=${encodeURIComponent(dom)}&sz=64" alt="" width="16" height="16" loading="lazy" onerror="this.style.visibility='hidden'">` : `<span class="fav"></span>`;
+    return [`<div class="it">${img}<span>${x}</span></div>`, y];
   };
   for (const ul of [...body.querySelectorAll(":scope > ul, :scope > ol")]){
     const prev = ul.previousElementSibling, head = prev && /^H[23]$/.test(prev.tagName) ? prev : null;
