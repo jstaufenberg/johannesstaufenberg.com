@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Johannes Staufenberg</title>
-<meta name="claude:search" content="A minimal personal website: a compact, table-style index of writing, lists and visuals grouped by month or year, with a pill switcher to filter writing, lists or visuals and an about panel that slides open under the name. Each title opens a clean reading view with a centered text column and captioned images. White, quiet design in a small grotesk typeface with hairline rows, like a plain blog archive.">
+<title>WIP</title>
+<meta name="claude:search" content="A minimal work-in-progress personal website: a compact, table-style index of writing, lists and visuals grouped by month or year, with a pill switcher to filter writing, lists or visuals and an about panel that slides open under the name. Each title opens a clean reading view with a centered text column and captioned images. White, quiet design in a small grotesk typeface with hairline rows, like a plain blog archive.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
@@ -42,12 +42,12 @@ header h1 a{text-decoration:none}
 .cols .k{display:block;color:var(--mute);font-size:12.5px;margin-bottom:3px}
 </style>
 <header>
-  <h1><a href="#">Johannes Staufenberg</a></h1>
+  <h1><a href="#">WIP</a></h1>
   <div class="sub"><span>Writing, lists and visuals, newest first</span><button id="ab" aria-expanded="false" aria-controls="about">About</button></div>
   <section id="about" inert aria-label="About"><div><div class="cols">
-    <p><span class="k">Who I am</span>I'm Johannes. I work on products and spend most of my free time reading, walking and writing things down so I understand them better. This site is where those things end up.</p>
-    <p><span class="k">Interested in</span>How people do their best work, habits that compound, cities and maps, clear writing, and tools that get out of the way.</p>
-    <p><span class="k">Contact</span><a href="mailto:hello@example.com">hello@example.com</a></p>
+    <p><span class="k">Who I am</span>A few lines about who I am go here.</p>
+    <p><span class="k">Interested in</span>What I'm interested in goes here.</p>
+    <p><span class="k">Contact</span>Email goes here.</p>
   </div></div></section>
 </header>
 
@@ -124,8 +124,7 @@ td.d,th.d{text-align:right;padding-right:0}
 footer{margin-top:56px;padding-top:14px;border-top:1px solid var(--line2);font-size:12.5px;color:var(--mute);display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 20px}
 </style>
 <footer>
-  <span>© <span id="yr"></span> Johannes Staufenberg</span>
-  <span>Sample posts and about text for now.</span>
+  <span>© <span id="yr"></span></span>
 </footer>
 </div>
 
@@ -205,8 +204,8 @@ function route(){
   const p = posts.find(x => x.slug===id);
   indexEls.forEach(el => el.hidden = !!p);
   $("#art").hidden = !p;
-  if (p){ setAbout(false); article(p); document.title = p.title + " — Johannes Staufenberg"; window.scrollTo(0,0); }
-  else { document.title = "Johannes Staufenberg"; if (id==="about") setAbout(true); else if (id==="list") $("#list").scrollIntoView(); }
+  if (p){ setAbout(false); article(p); document.title = p.title + " — WIP"; window.scrollTo(0,0); }
+  else { document.title = "WIP"; if (id==="about") setAbout(true); else if (id==="list") $("#list").scrollIntoView(); }
 }
 
 $("#ab").addEventListener("click", () => setAbout(!isOpen()));

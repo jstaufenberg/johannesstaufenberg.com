@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2400 1000" width="2400" height="1000">
+<rect width="2400" height="1000" fill="#f1f1f3"/>
+<circle cx="1728" cy="320" r="110" fill="#d9d9de"/>
+<path d="M0 780 C 432 550, 816 520, 1248 700 S 1968 600, 2400 720 V 1000 H 0 Z" fill="#e2e2e6"/>
+<path d="M0 900 C 600 740, 1200 800, 1680 860 S 2160 800, 2400 840 V 1000 H 0 Z" fill="#d4d4da"/>
+<text x="1200" y="500" text-anchor="middle" font-family="Helvetica Neue, Arial, sans-serif" font-size="45" fill="#8a8a92">Sample wide image</text>
+</svg>

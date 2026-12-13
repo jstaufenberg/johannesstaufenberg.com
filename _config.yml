@@ -1,5 +1,5 @@
 # Site settings. GitHub Pages builds the site from this folder on every change.
-title: Johannes Staufenberg
+title: WIP
 markdown: kramdown
 kramdown:
   input: GFM
