@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sample visual</title>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#111);--ink:light-dark(#4a4a4a,#c4c4c4);--head:light-dark(#000,#fff);--mute:light-dark(#757575,#8c8c8c);--bar:light-dark(#1a1a1a,#e6e6e6);--track:light-dark(#f1f1f3,#1d1d1f)}
+*{box-sizing:border-box}
+body{margin:0;padding:24px;background:var(--bg);color:var(--ink);font:14px/1.5 "Hanken Grotesk",system-ui,sans-serif}
+h2{margin:0;font-size:16px;font-weight:600;color:var(--head)}
+p{margin:4px 0 20px;color:var(--mute);font-size:13px}
+.r{display:grid;grid-template-columns:90px minmax(0,1fr) 40px;align-items:center;gap:12px;margin:8px 0}
+.t{height:22px;background:var(--track);border-radius:4px;overflow:hidden}
+.b{height:100%;background:var(--bar);border-radius:4px;transition:width .6s ease}
+.v{text-align:right;color:var(--mute);font-size:13px}
+button{all:unset;cursor:pointer;margin-top:16px;font-size:13px;font-weight:600;padding:8px 14px;border-radius:999px;background:var(--track);color:var(--head)}
+button:focus-visible{outline:2px solid var(--head)}
+@media (prefers-reduced-motion:reduce){.b{transition:none}}
+</style>
+</head>
+<body>
+<h2>Sample embedded visual</h2>
+<p>An interactive page from the visuals folder. Replace it with your own.</p>
+<div id="rows"></div>
+<button id="go">Shuffle</button>
+<script>
+{
+const names = ["Item A","Item B","Item C","Item D","Item E"];
+const rows = document.getElementById("rows");
+rows.innerHTML = names.map(n => `<div class="r"><span>${n}</span><div class="t"><div class="b"></div></div><span class="v"></span></div>`).join("");
+const draw = () => rows.querySelectorAll(".r").forEach(r => { const v = 20 + Math.round(Math.random()*80); r.querySelector(".b").style.width = v + "%"; r.querySelector(".v").textContent = v; });
+document.getElementById("go").addEventListener("click", draw);
+draw();
+}
+</script>
+</body>
+</html>

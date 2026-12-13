@@ -32,6 +32,23 @@ Another paragraph. **Bold**, *italic* and [links](https://example.com) work as u
 
 `kind` is one of `Writing`, `List` or `Visual`. It decides which tab the post shows under.
 
+## Lists
+
+For a `List` post, every bulleted list is shown as rows, like the home page.
+Write each item as `Item — note` (with an em dash) to get two columns.
+A `##` subheading right above a list becomes a group label.
+
+```
+## Books
+
+- The first book — Why I liked it.
+- The second book — Why I liked it.
+
+## Films
+
+- A film — One line about it.
+```
+
 ## Images
 
 1. Upload the image into the `images` folder (**Add file → Upload files**). JPG, PNG, WebP or SVG.
@@ -41,18 +58,25 @@ Another paragraph. **Bold**, *italic* and [links](https://example.com) work as u
 ![What the picture shows.](images/my-photo.jpg)
 ```
 
-The image fits the text column. To make it span the full page width, add `"wide"`:
+Images span the full width of the page.
 
-```
-![What the map shows.](images/my-map.png "wide")
-```
-
-For a main image shown under the summary (Visual posts show it full width), add two lines to the top section:
+For a main image shown under the summary, add two lines to the top section:
 
 ```
 image: images/my-map.png
 caption: "What the map shows."
 ```
+
+## Interactive visuals
+
+A visual can be a whole web page, for example one Claude made. Put the HTML file in the `visuals` folder and point the post at it:
+
+```
+embed: visuals/my-chart.html
+caption: "What the chart shows."
+```
+
+It shows full width under the summary and sizes itself to fit. (A claude.ai link can't be embedded directly; ask Claude to copy the artifact into `visuals` instead.)
 
 ## Edit or remove a post
 

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>WIP</title>
-<meta name="claude:search" content="A minimal work-in-progress personal website: a compact, table-style index of writing, lists and visuals grouped by month or year, with a pill switcher to filter writing, lists or visuals and an about panel that slides open under the name. Each title opens a clean reading view with a centered text column and captioned images. White, quiet design in a small grotesk typeface with hairline rows, like a plain blog archive.">
+<meta name="claude:search" content="A minimal work-in-progress personal website: a compact, table-style index of writing, lists and visuals grouped by month or year, with a pill switcher to filter writing, lists or visuals and an about panel that slides open under the name. Each title opens a clean reading view in the same width as the list, with captioned images, list posts shown as rows and embedded interactive visuals. White, quiet design in a small grotesk typeface with hairline rows, like a plain blog archive.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
@@ -96,10 +96,9 @@ td.d,th.d{text-align:right;padding-right:0}
 </div>
 
 <style>
-/* Article template. A centered 640px text column.
-   Images: "column" = 640px, "wide" = full page width (up to 952px), also centered.
+/* Post pages use the same width as the home-page table, with one left edge for everything.
    Spacing steps: 8 / 16 / 24 / 40 / 56px. Type: 40 title, 19 lede, 17 body, 20 subhead, 13 meta and captions. */
-.art{max-width:640px;margin:40px auto 0}
+.art{margin:40px 0 0}
 .art .back{font-size:13px;display:inline-block;padding:4px 0}
 .art h1{font-size:clamp(30px,5vw,40px);line-height:1.1;letter-spacing:-.02em;margin:24px 0 16px}
 .art .meta{font-size:13px;color:var(--mute);display:flex;flex-wrap:wrap;gap:4px 8px;padding-bottom:24px;border-bottom:1px solid var(--line2)}
@@ -111,12 +110,18 @@ td.d,th.d{text-align:right;padding-right:0}
 .art .body img{max-width:100%}
 .art .body a{word-break:break-word}
 .art .body blockquote{margin:40px 0;padding-left:24px;border-left:2px solid var(--head);font-size:19px;line-height:1.5;color:var(--head)}
-.art .body ul{margin:0 0 24px;padding-left:20px}.art .body li{margin:0 0 8px;padding-left:4px}
+.art .body ul,.art .body ol{margin:0 0 24px;padding-left:20px}.art .body li{margin:0 0 8px;padding-left:4px}
 .art figure{margin:40px 0}
-.art figure.wide{width:min(952px,calc(100vw - 48px));margin-left:50%;transform:translateX(-50%)}
 .art figure img{display:block;width:100%;height:auto;max-height:80vh;object-fit:contain;border-radius:6px;background:var(--pill);box-shadow:0 0 0 1px var(--line)}
+.art figure iframe{display:block;width:100%;height:560px;border:0;border-radius:6px;box-shadow:0 0 0 1px var(--line);background:var(--bg)}
 .art .end{margin-top:56px;padding-top:16px;border-top:1px solid var(--line2)}
-.art figcaption{font-size:13px;line-height:1.5;color:var(--mute);margin-top:8px;max-width:640px}
+.art figcaption{font-size:13px;line-height:1.5;color:var(--mute);margin-top:8px}
+/* List posts: items shown as rows, like the home page */
+.art .lt{font-size:14px;line-height:1.5;margin:8px 0 32px}
+.art .lt td.t{width:32%}
+.art .lt td.g{padding-top:18px}
+@media(max-width:640px){.art .lt thead{display:none}}
+@media(max-width:640px){.art .lt tr.li{display:block;padding:10px 0;border-bottom:1px solid var(--line)}.art .lt tr.li td{display:block;border:0;padding:0;width:auto}.art .lt td.s{margin-top:3px}}
 </style>
 <article class="art" id="art" hidden></article>
 
@@ -163,37 +168,60 @@ function list(){
   $("#rows").innerHTML = html || `<tr><td class="empty" colspan="4">Nothing here yet.</td></tr>`;
 }
 
-const fig = (src, cap, wide, alt) => `<figure class="${wide?"wide":""}"><img src="${esc(src)}" alt="${esc(alt||cap||"")}" loading="lazy">${cap?`<figcaption>${esc(cap)}</figcaption>`:""}</figure>`;
+const fig = (src, cap, alt) => `<figure><img src="${esc(src)}" alt="${esc(alt||cap||"")}" loading="lazy">${cap?`<figcaption>${esc(cap)}</figcaption>`:""}</figure>`;
+const embed = (src, cap, h) => `<figure><iframe src="${esc(src)}" title="${esc(cap||"Embedded visual")}" loading="lazy" style="height:${Number(h)||560}px"></iframe>${cap?`<figcaption>${esc(cap)}</figcaption>`:""}</figure>`;
 const words = p => p.words || 0;
 function figures(root){
   for (const img of root.querySelectorAll("p > img")){
     const par = img.parentElement;
     if (par.textContent.trim() || par.children.length > 1) continue;
     const f = document.createElement("figure");
-    if (img.title === "wide"){ f.className = "wide"; img.removeAttribute("title"); }
-    img.loading = "lazy";
+    img.removeAttribute("title"); img.loading = "lazy";
     f.append(img);
     if (img.alt){ const c = document.createElement("figcaption"); c.textContent = img.alt; f.append(c); }
     par.replaceWith(f);
   }
 }
-function para(t){
-  if (typeof t==="object") return fig(t.img, t.caption, t.wide, t.alt);
-  if (t.startsWith("## ")) return `<h3>${esc(t.slice(3))}</h3>`;
-  if (t.startsWith("> ")) return `<blockquote>${esc(t.slice(2))}</blockquote>`;
-  if (t.startsWith("- ")) return `<ul>${t.split("\n").map(l => `<li>${esc(l.replace(/^- /,""))}</li>`).join("")}</ul>`;
-  return `<p>${esc(t)}</p>`;
+// Embedded visuals from this site size themselves to their content.
+function fit(root){
+  for (const f of root.querySelectorAll("iframe")){
+    const size = () => { try { const d = f.contentDocument; if (d && d.body) f.style.height = Math.ceil(d.body.getBoundingClientRect().height) + "px"; } catch(e){} };
+    f.addEventListener("load", () => { size(); try { new ResizeObserver(size).observe(f.contentDocument.body); } catch(e){} });
+  }
+}
+// List posts: each bulleted list becomes rows like the home page.
+// "Item — note" splits into two columns; a subheading right above a list becomes its group label.
+function listRows(body){
+  const split = li => {
+    const h = li.innerHTML.trim(), m = h.match(/^(.*?)\s+(?:—|–|\|)\s+(.*)$/s);
+    return m ? [m[1], m[2]] : [h, ""];
+  };
+  for (const ul of [...body.querySelectorAll(":scope > ul, :scope > ol")]){
+    const prev = ul.previousElementSibling, head = prev && /^H[23]$/.test(prev.tagName) ? prev : null;
+    const items = [...ul.children].map(split), notes = items.some(i => i[1]);
+    const rows = (head ? `<tr class="gr"><td class="g" colspan="2">${head.innerHTML}</td></tr>` : "") +
+      items.map(([a,b]) => `<tr class="li"><td class="t">${a}</td><td class="s">${b}</td></tr>`).join("");
+    if (head) head.remove();
+    const before = ul.previousElementSibling;
+    if (before && before.matches("table.lt")){ before.tBodies[0].insertAdjacentHTML("beforeend", rows); ul.remove(); continue; }
+    const t = document.createElement("table"); t.className = "lt";
+    t.innerHTML = `<thead><tr><th>Item</th><th>${notes ? "Notes" : ""}</th></tr></thead><tbody>${rows}</tbody>`;
+    ul.replaceWith(t);
+  }
 }
 
 function article(p){
+  const visual = p.embed ? embed(p.embed, p.caption, p.height) : p.image ? fig(p.image, p.caption, p.alt) : "";
   $("#art").innerHTML = `<a class="back" href="#list">← Back to everything</a>
    <h1>${esc(p.title)}</h1>
-   <div class="meta"><span>${fmt(p.date,{month:"long",day:"numeric",year:"numeric"})}</span><span>${esc(p.kind)}</span><span>${Math.max(1,Math.round(words(p)/220))} min read</span></div>
+   <div class="meta"><span>${fmt(p.date,{month:"long",day:"numeric",year:"numeric"})}</span><span>${esc(p.kind)}</span>${p.kind==="Writing"?`<span>${Math.max(1,Math.round(words(p)/220))} min read</span>`:""}</div>
    <p class="lede">${esc(p.summary)}</p>
-   ${p.image ? fig(p.image, p.caption, p.kind==="Visual" || p.wide, p.alt) : ""}
+   ${visual}
    <div class="body">${p.html}</div>
-   <div class="end"><a class="back" href="#list">\u2190 Back to everything</a></div>`;
+   <div class="end"><a class="back" href="#list">← Back to everything</a></div>`;
   figures($("#art"));
+  if (p.kind==="List") listRows($("#art .body"));
+  fit($("#art"));
 }
 
 const indexEls = ["#types","#list",".tbl"].map(s => $(s));
