@@ -1,0 +1,15 @@
+# Site settings. GitHub Pages builds the site from this folder on every change.
+title: Johannes Staufenberg
+markdown: kramdown
+kramdown:
+  input: GFM
+  hard_wrap: false
+# Each post also gets a short link, e.g. /slow-compounding/, that opens it on the main page.
+permalink: /:title/
+defaults:
+  - scope:
+      type: posts
+    values:
+      layout: post-link
+exclude:
+  - README.md

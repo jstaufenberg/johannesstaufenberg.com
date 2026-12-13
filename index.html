@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Johannes Staufenberg</title>
+<meta name="claude:search" content="A minimal personal website: a compact, table-style index of writing, lists and visuals grouped by month or year, with a pill switcher to filter writing, lists or visuals and an about panel that slides open under the name. Each title opens a clean reading view with a centered text column and captioned images. White, quiet design in a small grotesk typeface with hairline rows, like a plain blog archive.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#111);--ink:light-dark(#4a4a4a,#c4c4c4);--head:light-dark(#000,#fff);--mute:light-dark(#757575,#8c8c8c);--line:light-dark(#eee,#242424);--line2:light-dark(#e2e2e2,#333);--pill:light-dark(#f4f4f6,#1d1d1f);--on:light-dark(#fff,#2c2c2e);--u:light-dark(#d4d4d4,#4a4a4a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1000px;margin:0 auto;padding:30px max(24px,env(safe-area-inset-left,0px)) 56px}
+h1,h2,h3{color:var(--head);font-weight:600;margin:0;line-height:1.2}
+a{color:var(--head);text-decoration:underline 1px var(--u);text-underline-offset:3px}
+a:hover{text-decoration-color:var(--head)}
+:focus-visible{outline:2px solid var(--head);outline-offset:2px;border-radius:4px}
+.mute{color:var(--mute)}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<style>
+header h1{font-size:24px;letter-spacing:-.01em}
+header h1 a{text-decoration:none}
+.sub{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px;margin:6px 0 0}
+#ab{all:unset;cursor:pointer;color:var(--head);text-decoration:underline 1px var(--u);text-underline-offset:3px;padding:4px 0}
+#ab[aria-expanded=true]{text-decoration-color:var(--head)}
+#ab:focus-visible{outline:2px solid var(--head);outline-offset:2px;border-radius:4px}
+#about{display:grid;grid-template-rows:0fr;opacity:0;transition:grid-template-rows .5s ease,opacity .5s ease}
+#about.open{grid-template-rows:1fr;opacity:1}
+#about>div{overflow:hidden}
+.cols{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,2fr) minmax(0,1fr);gap:12px 40px;margin-top:16px;padding:16px 0 2px;border-top:1px solid var(--line)}
+@media(max-width:700px){.cols{grid-template-columns:minmax(0,1fr)}}
+.cols p{margin:0}
+.cols .k{display:block;color:var(--mute);font-size:12.5px;margin-bottom:3px}
+</style>
+<header>
+  <h1><a href="#">Johannes Staufenberg</a></h1>
+  <div class="sub"><span>Writing, lists and visuals, newest first</span><button id="ab" aria-expanded="false" aria-controls="about">About</button></div>
+  <section id="about" inert aria-label="About"><div><div class="cols">
+    <p><span class="k">Who I am</span>I'm Johannes. I work on products and spend most of my free time reading, walking and writing things down so I understand them better. This site is where those things end up.</p>
+    <p><span class="k">Interested in</span>How people do their best work, habits that compound, cities and maps, clear writing, and tools that get out of the way.</p>
+    <p><span class="k">Contact</span><a href="mailto:hello@example.com">hello@example.com</a></p>
+  </div></div></section>
+</header>
+
+<style>
+.seg{display:flex;margin:28px 0 0;padding:3px;background:var(--pill);border-radius:999px;gap:2px;overflow-x:auto}
+.seg button{all:unset;flex:1;text-align:center;cursor:pointer;padding:9px 12px;border-radius:999px;font-size:13.5px;font-weight:600;color:var(--ink);white-space:nowrap}
+.seg button[aria-pressed=true]{background:var(--on);color:var(--head);box-shadow:0 1px 3px rgb(0 0 0/.12),0 0 0 .5px rgb(0 0 0/.06)}
+.seg button:focus-visible{outline:2px solid var(--head)}
+.bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 18px;margin:28px 0 0}
+.bar h2{font-size:15px}
+.mini{display:flex;background:var(--pill);border-radius:999px;padding:2px}
+.mini button{all:unset;cursor:pointer;font-size:12.5px;font-weight:600;padding:6px 11px;border-radius:999px;color:var(--mute)}
+.mini button[aria-pressed=true]{background:var(--on);color:var(--head);box-shadow:0 1px 2px rgb(0 0 0/.1)}
+.mini button:focus-visible{outline:2px solid var(--head)}
+</style>
+<nav class="seg" id="types" aria-label="Kind"></nav>
+<div class="bar" id="list">
+  <h2 id="ttl">Everything</h2>
+  <div class="mini" id="grp" aria-label="Group by"><button data-g="month">Month</button><button data-g="year">Year</button></div>
+</div>
+
+<style>
+.tbl{overflow-x:auto}
+table{width:100%;border-collapse:collapse;margin-top:6px}
+th{text-align:left;font-size:12.5px;font-weight:500;color:var(--mute);padding:6px 14px 6px 0;border-bottom:2px solid var(--line2)}
+td{padding:8px 14px 8px 0;border-bottom:1px solid var(--line);vertical-align:baseline}
+td.g{border:0;padding:18px 0 4px;font-size:12.5px;font-weight:500;color:var(--mute)}
+td.t{color:var(--head);font-weight:500;width:32%}
+td.k,td.d{font-size:12.5px;color:var(--mute);white-space:nowrap}
+td.d,th.d{text-align:right;padding-right:0}
+.empty{padding:30px 0;color:var(--mute)}
+@media(max-width:640px){
+ thead{display:none}
+ tr.row{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:12px;border-bottom:1px solid var(--line);padding:10px 0}
+ tr.row td{border:0;padding:0;width:auto}
+ td.t{font-size:15px}td.d{grid-column:2;grid-row:1}
+ td.s{grid-column:1/-1;margin-top:3px}td.k{display:none}
+ tr.gr,tr.gr td{display:block}
+}
+</style>
+<div class="tbl">
+<table>
+  <thead><tr><th>Title</th><th>What it's about</th><th>Kind</th><th class="d">Date</th></tr></thead>
+  <tbody id="rows"></tbody>
+</table>
+</div>
+
+<style>
+/* Article template. A centered 640px text column.
+   Images: "column" = 640px, "wide" = full page width (up to 952px), also centered.
+   Spacing steps: 8 / 16 / 24 / 40 / 56px. Type: 40 title, 19 lede, 17 body, 20 subhead, 13 meta and captions. */
+.art{max-width:640px;margin:40px auto 0}
+.art .back{font-size:13px;display:inline-block;padding:4px 0}
+.art h1{font-size:clamp(30px,5vw,40px);line-height:1.1;letter-spacing:-.02em;margin:24px 0 16px}
+.art .meta{font-size:13px;color:var(--mute);display:flex;flex-wrap:wrap;gap:4px 8px;padding-bottom:24px;border-bottom:1px solid var(--line2)}
+.art .meta span+span::before{content:"\00b7";margin-right:8px}
+.art .lede{font-size:19px;line-height:1.5;color:var(--head);margin:24px 0 0}
+.art .body{font-size:17px;line-height:1.7;margin-top:24px}
+.art .body p{margin:0 0 24px}
+.art .body :is(h2,h3){font-size:20px;line-height:1.3;margin:40px 0 8px}
+.art .body img{max-width:100%}
+.art .body a{word-break:break-word}
+.art .body blockquote{margin:40px 0;padding-left:24px;border-left:2px solid var(--head);font-size:19px;line-height:1.5;color:var(--head)}
+.art .body ul{margin:0 0 24px;padding-left:20px}.art .body li{margin:0 0 8px;padding-left:4px}
+.art figure{margin:40px 0}
+.art figure.wide{width:min(952px,calc(100vw - 48px));margin-left:50%;transform:translateX(-50%)}
+.art figure img{display:block;width:100%;height:auto;max-height:80vh;object-fit:contain;border-radius:6px;background:var(--pill);box-shadow:0 0 0 1px var(--line)}
+.art .end{margin-top:56px;padding-top:16px;border-top:1px solid var(--line2)}
+.art figcaption{font-size:13px;line-height:1.5;color:var(--mute);margin-top:8px;max-width:640px}
+</style>
+<article class="art" id="art" hidden></article>
+
+<style>
+footer{margin-top:56px;padding-top:14px;border-top:1px solid var(--line2);font-size:12.5px;color:var(--mute);display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 20px}
+</style>
+<footer>
+  <span>© <span id="yr"></span> Johannes Staufenberg</span>
+  <span>Sample posts and about text for now.</span>
+</footer>
+</div>
+
+<script>
+{
+// Posts live in the _posts folder, one Markdown file each. GitHub Pages turns them into posts.json.
+
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const parse = d => { const [y,m,dd] = d.split("-").map(Number); return new Date(y, m-1, dd); };
+const fmt = (d, o) => parse(d).toLocaleDateString("en-US", o);
+let posts = [];
+const KINDS = [["All","All"],["Writing","Writing"],["List","Lists"],["Visual","Visual"]];
+
+let st = {kind:"All", g:"month"};
+try { Object.assign(st, JSON.parse(localStorage.getItem("site-view")||"{}")); } catch(e){}
+if (!KINDS.some(k => k[0]===st.kind)) st.kind = "All";
+const save = () => { try { localStorage.setItem("site-view", JSON.stringify(st)); } catch(e){} };
+
+$("#yr").textContent = new Date().getFullYear();
+
+function chrome(){
+  $("#types").innerHTML = KINDS.map(([k,l]) => `<button data-k="${k}" aria-pressed="${st.kind===k}">${l}</button>`).join("");
+  document.querySelectorAll("#grp button").forEach(b => b.setAttribute("aria-pressed", b.dataset.g===st.g));
+}
+
+function list(){
+  const items = posts.filter(p => st.kind==="All" || p.kind===st.kind);
+  $("#ttl").textContent = (st.kind==="All" ? "Everything" : KINDS.find(k => k[0]===st.kind)[1]) + ` (${items.length})`;
+  let last = "", html = "";
+  for (const p of items){
+    const key = st.g==="year" ? p.date.slice(0,4) : fmt(p.date,{month:"long",year:"numeric"});
+    if (key!==last){ html += `<tr class="gr"><td class="g" colspan="4">${esc(key)}</td></tr>`; last = key; }
+    html += `<tr class="row"><td class="t"><a href="#${esc(p.slug)}">${esc(p.title)}</a></td><td class="s">${esc(p.summary)}</td><td class="k">${esc(p.kind)}</td><td class="d">${fmt(p.date,{month:"short",day:"numeric"})}</td></tr>`;
+  }
+  $("#rows").innerHTML = html || `<tr><td class="empty" colspan="4">Nothing here yet.</td></tr>`;
+}
+
+const fig = (src, cap, wide, alt) => `<figure class="${wide?"wide":""}"><img src="${esc(src)}" alt="${esc(alt||cap||"")}" loading="lazy">${cap?`<figcaption>${esc(cap)}</figcaption>`:""}</figure>`;
+const words = p => p.words || 0;
+function figures(root){
+  for (const img of root.querySelectorAll("p > img")){
+    const par = img.parentElement;
+    if (par.textContent.trim() || par.children.length > 1) continue;
+    const f = document.createElement("figure");
+    if (img.title === "wide"){ f.className = "wide"; img.removeAttribute("title"); }
+    img.loading = "lazy";
+    f.append(img);
+    if (img.alt){ const c = document.createElement("figcaption"); c.textContent = img.alt; f.append(c); }
+    par.replaceWith(f);
+  }
+}
+function para(t){
+  if (typeof t==="object") return fig(t.img, t.caption, t.wide, t.alt);
+  if (t.startsWith("## ")) return `<h3>${esc(t.slice(3))}</h3>`;
+  if (t.startsWith("> ")) return `<blockquote>${esc(t.slice(2))}</blockquote>`;
+  if (t.startsWith("- ")) return `<ul>${t.split("\n").map(l => `<li>${esc(l.replace(/^- /,""))}</li>`).join("")}</ul>`;
+  return `<p>${esc(t)}</p>`;
+}
+
+function article(p){
+  $("#art").innerHTML = `<a class="back" href="#list">← Back to everything</a>
+   <h1>${esc(p.title)}</h1>
+   <div class="meta"><span>${fmt(p.date,{month:"long",day:"numeric",year:"numeric"})}</span><span>${esc(p.kind)}</span><span>${Math.max(1,Math.round(words(p)/220))} min read</span></div>
+   <p class="lede">${esc(p.summary)}</p>
+   ${p.image ? fig(p.image, p.caption, p.kind==="Visual" || p.wide, p.alt) : ""}
+   <div class="body">${p.html}</div>
+   <div class="end"><a class="back" href="#list">\u2190 Back to everything</a></div>`;
+  figures($("#art"));
+}
+
+const indexEls = ["#types","#list",".tbl"].map(s => $(s));
+const isOpen = () => $("#about").classList.contains("open");
+function setAbout(open){ $("#about").classList.toggle("open", open); $("#about").inert = !open; $("#ab").setAttribute("aria-expanded", open); }
+function route(){
+  const id = decodeURIComponent(location.hash.slice(1));
+  const p = posts.find(x => x.slug===id);
+  indexEls.forEach(el => el.hidden = !!p);
+  $("#art").hidden = !p;
+  if (p){ setAbout(false); article(p); document.title = p.title + " — Johannes Staufenberg"; window.scrollTo(0,0); }
+  else { document.title = "Johannes Staufenberg"; if (id==="about") setAbout(true); else if (id==="list") $("#list").scrollIntoView(); }
+}
+
+$("#ab").addEventListener("click", () => setAbout(!isOpen()));
+document.addEventListener("click", e => { if (isOpen() && !e.target.closest("#about,#ab")) setAbout(false); });
+document.addEventListener("keydown", e => { if (e.key==="Escape" && isOpen()){ setAbout(false); $("#ab").focus(); } });
+$("#types").addEventListener("click", e => { const b = e.target.closest("button"); if(!b) return; st.kind = b.dataset.k; save(); chrome(); list(); });
+$("#grp").addEventListener("click", e => { const b = e.target.closest("button"); if(!b) return; st.g = b.dataset.g; save(); chrome(); list(); });
+window.addEventListener("hashchange", route);
+
+chrome();
+$("#rows").innerHTML = `<tr><td class="empty" colspan="4">Loading\u2026</td></tr>`;
+fetch("posts.json", {cache:"no-cache"}).then(r => r.json()).then(d => {
+  posts = d.sort((a,b) => b.date.localeCompare(a.date));
+  list(); route();
+}).catch(() => { $("#rows").innerHTML = `<tr><td class="empty" colspan="4">Couldn't load posts. Try refreshing.</td></tr>`; });
+}
+</script>
+</body>
+</html>
