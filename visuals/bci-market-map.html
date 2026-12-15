@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BCI market map</title>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#111);--ink:light-dark(#4a4a4a,#c4c4c4);--head:light-dark(#000,#fff);--mute:light-dark(#757575,#8c8c8c);--line:light-dark(#eee,#242424);--line2:light-dark(#e2e2e2,#333);--pill:light-dark(#f4f4f6,#1d1d1f)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;padding:12px 16px 10px;background:var(--bg);color:var(--ink);font:14px/1.45 "Hanken Grotesk",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+.map{display:grid;grid-template-columns:minmax(150px,1.1fr) repeat(3,minmax(0,2fr))}
+.ch{font-size:12.5px;font-weight:500;color:var(--mute);padding:0 16px 8px 0;border-bottom:2px solid var(--line2)}
+.ch b{display:block;color:var(--head);font-size:14px;font-weight:600}
+.rh,.cell{padding:14px 16px 14px 0;border-bottom:1px solid var(--line)}
+.rh b{display:block;color:var(--head);font-weight:600;font-size:14px;line-height:1.3}
+.rh span{display:block;font-size:12.5px;color:var(--mute);margin-top:3px}
+.cell{display:flex;flex-wrap:wrap;align-content:flex-start;gap:8px 14px}
+.co{display:inline-flex;align-items:center;gap:7px;color:var(--head);text-decoration:none;font-weight:500;font-size:13.5px;line-height:1.2}
+.co:hover span{text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--line2)}
+.co img,.co i{width:18px;height:18px;border-radius:4px;flex:none}
+.co i{display:inline-grid;place-items:center;background:var(--head);color:var(--bg);font-style:normal;font-size:11px;font-weight:600}
+.none{color:var(--mute)}
+.lab{display:none}
+.note{margin:12px 0 0;font-size:12.5px;color:var(--mute)}
+@media(max-width:700px){
+ .map{grid-template-columns:minmax(0,1fr)}
+ .ch{display:none}
+ .rh{border-bottom:0;padding:18px 0 4px}
+ .rh b{font-size:15px}
+ .cell{padding:6px 0 12px;border-bottom:0}
+ .cell.last{border-bottom:1px solid var(--line2);padding-bottom:18px}
+ .lab{display:block;width:100%;font-size:12px;color:var(--mute);font-weight:500}
+}
+</style>
+</head>
+<body>
+<div class="map" id="map"></div>
+<p class="note">Hover over a company to see what it makes. Each one is placed once, by its main product.</p>
+<script>
+{
+const COLS = [
+  ["Reads", "Records or decodes brain activity"],
+  ["Writes", "Stimulates the brain or nerves"],
+  ["Reads and writes", "Senses and stimulates in a closed loop"]
+];
+// [name, website, what it makes]; logo file is images/logos/<website>.png ("" = no logo, show a letter)
+const ROWS = [
+  ["Implanted in the brain", "On or inside the brain, through the skull", [
+    [["Neuralink","neuralink.com","Thread electrodes for controlling a computer"],
+     ["Paradromics","paradromics.com","High-bandwidth implant for speech"],
+     ["Precision Neuroscience","precisionneuro.io","Thin-film electrodes on the brain's surface"],
+     ["Blackrock Neurotech","blackrockneurotech.com","Utah arrays, used in most BCI research"],
+     ["Echo Neurotechnologies","echo.bio","Implant that decodes speech"],
+     ["Axoft","axoft.us","Soft implant that moves with the brain"]],
+    [["Cortigent","cortigent.com","Visual cortex implant for blindness"]],
+    [["NeuroPace","neuropace.com","Responsive stimulation that stops seizures"],
+     ["Inbrain Neuroelectronics","inbrain-neuroelectronics.com","Graphene interface for Parkinson's"],
+     ["Newronika","newronika.it","Adaptive deep brain stimulation"]]
+  ]],
+  ["In the skull, under the scalp or in a vessel", "Implanted without open-brain surgery", [
+    [["Synchron","synchron.com","Stentrode, placed through a blood vessel"],
+     ["Epiminder","epiminder.com","Under-scalp EEG for epilepsy"],
+     ["UNEEG medical","uneeg.com","Under-scalp EEG for seizure monitoring"]],
+    [["Motif Neurotech","motifneuro.tech","Pea-sized skull implant for depression"],
+     ["Inner Cosmos","innercosmos.com","Skull-bone stimulator for depression"]],
+    []
+  ]],
+  ["Implanted on the spinal cord or nerves", "Outside the brain", [
+    [["Phantom Neuro","phantomneuro.com","Reads signals in the limb to drive prosthetics"]],
+    [["ONWARD Medical","onwd.com","Spinal stimulation to restore movement"],
+     ["SetPoint Medical","setpointmedical.com","Vagus nerve stimulation for arthritis"]],
+    [["Amber Therapeutics","amber-tx.com","Closed-loop nerve stimulation for incontinence"],
+     ["Saluda Medical","saludamedical.com","Spinal cord stimulation that adjusts itself"]]
+  ]],
+  ["Worn outside the body", "Headsets, headbands, earbuds and wearables", [
+    [["Kernel","kernel.com","Light-based brain imaging headset"],
+     ["Emotiv","emotiv.com","EEG headsets for research and work"],
+     ["Neurable","neurable.com","EEG headphones that track focus"],
+     ["Neurosity","neurosity.co","Crown EEG headset"],
+     ["Muse","choosemuse.com","EEG headband for meditation and sleep"],
+     ["OpenBCI","openbci.com","Open-source brain-sensing hardware"],
+     ["Cognixion","cognixion.com","EEG and AR headset for communication"],
+     ["IDUN Technologies","iduntechnologies.com","In-ear EEG"],
+     ["Wisear","wisear.io","Earbuds controlled by brain and face signals"],
+     ["Arctop","arctop.com","Software that decodes brain signals"],
+     ["Ceribell","ceribell.com","Rapid EEG for seizures in hospitals"],
+     ["BioSerenity","bioserenity.com","Connected EEG for diagnosis"],
+     ["Cumulus Neuroscience","cumulusneuro.com","At-home EEG for clinical trials"]],
+    [["Flow Neuroscience","flowneuroscience.com","tDCS headset for depression"],
+     ["Sooma","soomamedical.com","tDCS for depression"],
+     ["Magnus Medical","magnusmed.com","Accelerated TMS for depression"],
+     ["BrainsWay","brainsway.com","Deep TMS"],
+     ["Neuronetics","neuronetics.com","TMS for depression"],
+     ["Samphire Neuroscience","samphireneuro.com","Stimulation for period pain and mood"],
+     ["Fisher Wallace","fisherwallace.com","Wearable stimulator for depression and sleep"],
+     ["Cala Health","calahealth.com","Wrist nerve stimulation for tremor"],
+     ["Neurovalens","neurovalens.com","Vestibular stimulation headset"],
+     ["BrainQ","brainqtech.com","Electromagnetic therapy for stroke recovery"]],
+    [["Neuroelectrics","neuroelectrics.com","EEG with brain stimulation"],
+     ["Elemind","elemindtech.com","Headband that times sound to brainwaves for sleep"],
+     ["Prophetic","propheticai.co","EEG-timed ultrasound for lucid dreams"]]
+  ]]
+];
+const NOLOGO = new Set(["echo.bio"]);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const chip = ([n,d,w]) => `<a class="co" href="https://${esc(d)}" target="_blank" rel="noopener" title="${esc(w)}">${NOLOGO.has(d) ? `<i>${esc(n[0])}</i>` : `<img src="../images/logos/${esc(d)}.png" alt="" loading="lazy">`}<span>${esc(n)}</span></a>`;
+let html = `<div class="ch"></div>` + COLS.map(([t,s]) => `<div class="ch"><b>${t}</b>${s}</div>`).join("");
+for (const [title, sub, cells] of ROWS){
+  html += `<div class="rh"><b>${esc(title)}</b><span>${esc(sub)}</span></div>`;
+  html += cells.map((c,i) => `<div class="cell${i===2?" last":""}"><span class="lab">${COLS[i][0]}</span>${c.length ? c.map(chip).join("") : `<span class="none">None yet</span>`}</div>`).join("");
+}
+document.getElementById("map").innerHTML = html;
+}
+</script>
+</body>
+</html>
