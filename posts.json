@@ -2,5 +2,5 @@
 layout: null
 ---
 [{% for p in site.posts %}
-{"slug":{{ p.slug | jsonify }},"title":{{ p.title | jsonify }},"date":{{ p.date | date: "%Y-%m-%d" | jsonify }},"kind":{{ p.kind | default: "Writing" | jsonify }},"summary":{{ p.summary | default: "" | jsonify }},"image":{{ p.image | jsonify }},"caption":{{ p.caption | jsonify }},"embed":{{ p.embed | jsonify }},"height":{{ p.height | jsonify }},"words":{{ p.content | number_of_words }},"html":{{ p.content | jsonify }}}{% unless forloop.last %},{% endunless %}{% endfor %}
+{"slug":{{ p.slug | jsonify }},"title":{{ p.title | jsonify }},"date":{{ p.date | date: "%Y-%m-%d" | jsonify }},"kind":{{ p.kind | default: "Writing" | jsonify }},"summary":{{ p.summary | default: "" | jsonify }},"image":{{ p.image | jsonify }},"caption":{{ p.caption | jsonify }},"source":{{ p.source | jsonify }},"source_title":{{ p.source_title | jsonify }},"embed":{{ p.embed | jsonify }},"height":{{ p.height | jsonify }},"words":{{ p.content | number_of_words }},"html":{{ p.content | jsonify }}}{% unless forloop.last %},{% endunless %}{% endfor %}
 ]

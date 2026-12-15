@@ -4,9 +4,8 @@ date: 2026-12-14 16:40:00 -0800
 kind: Visual
 summary: "136 venture-funded neurotech startups across seven areas, from brain-computer interfaces to neural prostheses."
 image: images/datarootlabs/neurotech-landscape-2024.webp
-caption: 'Source: DataRoot Labs (@datarootlabs), NeuroTech Innovation Landscape 2024, from "The State of NeuroTech: Unlocking Minds & New Markets". Shared with credit, used with permission.'
+source: https://datarootlabs.com/blog/the-state-of-neurotech-unlocking-minds-and-new-markets
+source_title: "The State of NeuroTech: Unlocking Minds & New Markets"
 ---
 
 The seven areas are brain-computer interfaces, neurofeedback, neuromodulation, neuromonitoring and imaging, cognitive assessment and enhancement, neural prostheses and simulators, and other.
-
-Source: [The State of NeuroTech: Unlocking Minds & New Markets](https://datarootlabs.com/blog/the-state-of-neurotech-unlocking-minds-and-new-markets)

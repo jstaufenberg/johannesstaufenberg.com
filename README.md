@@ -55,21 +55,25 @@ To pick a different icon, add it as the link's title: `[Title](https://example.c
 
 ## Images
 
+Every image has one line underneath it: **Source:** and a link to where it came from. Nothing else.
+
 1. Upload the image into the `images` folder (**Add file → Upload files**). JPG, PNG, WebP or SVG.
-2. In the post, put it on its own line. The text in the square brackets becomes the caption:
+2. In the post, put it on its own line, with the source on the line right below:
 
 ```
-![What the picture shows.](images/my-photo.jpg)
+![What the picture shows](images/my-photo.jpg)
+Source: [Name of the original article](https://example.com/original)
 ```
 
-Images span the full width of the page.
-
-For a main image shown under the summary, add two lines to the top section:
+For a post's main image (shown under the summary), add these to the top section instead:
 
 ```
 image: images/my-map.png
-caption: "What the map shows."
+source: https://example.com/original
+source_title: "Name of the original article"
 ```
+
+Images span the full width of the page. If an image is your own, leave out the source line.
 
 ## Interactive visuals
 
@@ -77,7 +81,8 @@ A visual can be a whole web page, for example one Claude made. Put the HTML file
 
 ```
 embed: visuals/my-chart.html
-caption: "What the chart shows."
+source: https://example.com/original
+source_title: "Name of the original"
 ```
 
 It shows full width under the summary and sizes itself to fit. (A claude.ai link can't be embedded directly; ask Claude to copy the artifact into `visuals` instead.)

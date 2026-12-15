@@ -180,8 +180,10 @@ function list(){
   $("#rows").innerHTML = html || `<tr><td class="empty" colspan="4">Nothing here yet.</td></tr>`;
 }
 
-const fig = (src, cap, alt) => `<figure><img src="${esc(src)}" alt="${esc(alt||cap||"")}" loading="lazy">${cap?`<figcaption>${esc(cap)}</figcaption>`:""}</figure>`;
-const embed = (src, cap, h) => `<figure><iframe src="${esc(src)}" title="${esc(cap||"Embedded visual")}" loading="lazy" style="height:${Number(h)||560}px"></iframe>${cap?`<figcaption>${esc(cap)}</figcaption>`:""}</figure>`;
+// Every image gets one line under it: "Source: <link>" when a source is given, otherwise its caption.
+const credit = (cap, url, title) => url ? `Source: <a href="${esc(url)}">${esc(title || new URL(url).hostname.replace(/^www\./,""))}</a>` : cap ? esc(cap) : "";
+const fig = (src, cap, alt, url, title) => { const c = credit(cap, url, title); return `<figure><img src="${esc(src)}" alt="${esc(alt||title||cap||"")}" loading="lazy">${c?`<figcaption>${c}</figcaption>`:""}</figure>`; };
+const embed = (src, cap, h, url, title) => { const c = credit(cap, url, title); return `<figure><iframe src="${esc(src)}" title="${esc(title||cap||"Embedded visual")}" loading="lazy" style="height:${Number(h)||560}px"></iframe>${c?`<figcaption>${c}</figcaption>`:""}</figure>`; };
 const words = p => p.words || 0;
 function figures(root){
   for (const img of root.querySelectorAll("p > img")){
@@ -190,7 +192,11 @@ function figures(root){
     const f = document.createElement("figure");
     img.removeAttribute("title"); img.loading = "lazy";
     f.append(img);
-    if (img.alt){ const c = document.createElement("figcaption"); c.textContent = img.alt; f.append(c); }
+    // A "Source: <link>" paragraph right under an image becomes its caption
+    const next = par.nextElementSibling, c = document.createElement("figcaption");
+    if (next && next.tagName === "P" && /^Source:/i.test(next.textContent.trim())){ c.innerHTML = next.innerHTML; next.remove(); }
+    else if (img.alt) c.textContent = img.alt;
+    if (c.innerHTML) f.append(c);
     par.replaceWith(f);
   }
 }
@@ -242,7 +248,7 @@ function listRows(body){
 }
 
 function article(p){
-  const visual = p.embed ? embed(p.embed, p.caption, p.height) : p.image ? fig(p.image, p.caption, p.alt) : "";
+  const visual = p.embed ? embed(p.embed, p.caption, p.height, p.source, p.source_title) : p.image ? fig(p.image, p.caption, p.alt, p.source, p.source_title) : "";
   $("#art").innerHTML = `<a class="back" href="#list">← Back to everything</a>
    <h1>${esc(p.title)}</h1>
    <div class="meta"><span>${fmt(p.date,{month:"long",day:"numeric",year:"numeric"})}</span><span>${esc(p.kind)}</span>${p.kind==="Writing"?`<span>${Math.max(1,Math.round(words(p)/220))} min read</span>`:""}</div>

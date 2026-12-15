@@ -4,9 +4,8 @@ date: 2026-12-14 12:05:00 -0800
 kind: Visual
 summary: "Venture money into BCI and neurotech each year, from $0.25 billion in 2015 to $1.43 billion in 2024."
 image: images/byfounders/bci-vc-funding.png
-caption: 'Source: byFounders, "Brain-Computer Interfaces: Exploring the Last Frontier" (February 2025). Used with permission.'
+source: https://byfounders.vc/insights/brain-computer-interfaces
+source_title: "Brain-Computer Interfaces: Exploring the Last Frontier"
 ---
 
 Funding peaked at $2 billion in 2021, fell back the year after, and has grown each year since. Based on public funding data for 210 companies.
-
-Source: [Brain-Computer Interfaces: Exploring the Last Frontier](https://byfounders.vc/insights/brain-computer-interfaces)
