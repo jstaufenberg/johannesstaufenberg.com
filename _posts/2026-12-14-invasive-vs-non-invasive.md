@@ -9,4 +9,4 @@ caption: 'Source: byFounders, "Brain-Computer Interfaces: Exploring the Last Fro
 
 Implants give far better signals but need surgery; headsets are safe and accessible but noisy and slower. Each side lists example companies.
 
-From byFounders' article [Brain-Computer Interfaces: Exploring the Last Frontier](https://byfounders.vc/insights/brain-computer-interfaces) by Matias Salonen and Martin Krag, used with permission.
+Source: [Brain-Computer Interfaces: Exploring the Last Frontier](https://byfounders.vc/insights/brain-computer-interfaces)

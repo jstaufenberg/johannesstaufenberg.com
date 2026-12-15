@@ -9,4 +9,4 @@ caption: 'Source: byFounders, "Brain-Computer Interfaces: Exploring the Last Fro
 
 Funding peaked at $2 billion in 2021, fell back the year after, and has grown each year since. Based on public funding data for 210 companies.
 
-From byFounders' article [Brain-Computer Interfaces: Exploring the Last Frontier](https://byfounders.vc/insights/brain-computer-interfaces) by Matias Salonen and Martin Krag, used with permission.
+Source: [Brain-Computer Interfaces: Exploring the Last Frontier](https://byfounders.vc/insights/brain-computer-interfaces)

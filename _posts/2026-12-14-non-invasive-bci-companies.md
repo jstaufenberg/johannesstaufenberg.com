@@ -9,4 +9,4 @@ caption: 'Source: byFounders, "Brain-Computer Interfaces: Exploring the Last Fro
 
 Grouped into monitoring, stimulation and neurofeedback, with the sensing method each one uses (EEG, fNIRS, tDCS).
 
-From byFounders' article [Brain-Computer Interfaces: Exploring the Last Frontier](https://byfounders.vc/insights/brain-computer-interfaces) by Matias Salonen and Martin Krag, used with permission.
+Source: [Brain-Computer Interfaces: Exploring the Last Frontier](https://byfounders.vc/insights/brain-computer-interfaces)

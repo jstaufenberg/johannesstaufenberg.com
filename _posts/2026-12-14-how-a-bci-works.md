@@ -9,4 +9,4 @@ caption: 'Source: byFounders, "Brain-Computer Interfaces: Exploring the Last Fro
 
 Electrodes pick up neurons firing, software filters the signal and turns it into a command, and a device carries it out. Some systems also send feedback back to the brain.
 
-From byFounders' article [Brain-Computer Interfaces: Exploring the Last Frontier](https://byfounders.vc/insights/brain-computer-interfaces) by Matias Salonen and Martin Krag, used with permission.
+Source: [Brain-Computer Interfaces: Exploring the Last Frontier](https://byfounders.vc/insights/brain-computer-interfaces)

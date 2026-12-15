@@ -9,4 +9,4 @@ caption: 'Source: DataRoot Labs (@datarootlabs), NeuroTech Innovation Landscape 
 
 The seven areas are brain-computer interfaces, neurofeedback, neuromodulation, neuromonitoring and imaging, cognitive assessment and enhancement, neural prostheses and simulators, and other.
 
-From DataRoot Labs' article [The State of NeuroTech: Unlocking Minds & New Markets](https://datarootlabs.com/blog/the-state-of-neurotech-unlocking-minds-and-new-markets) by Yuliya Sychikova and Ivan Didur, used with permission.
+Source: [The State of NeuroTech: Unlocking Minds & New Markets](https://datarootlabs.com/blog/the-state-of-neurotech-unlocking-minds-and-new-markets)

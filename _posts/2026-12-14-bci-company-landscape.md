@@ -9,4 +9,4 @@ caption: 'Source: byFounders, "Brain-Computer Interfaces: Exploring the Last Fro
 
 Invasive companies are grouped by how they reach the brain, non-invasive ones by what they're for: monitoring, neurofeedback, or stimulation.
 
-From byFounders' article [Brain-Computer Interfaces: Exploring the Last Frontier](https://byfounders.vc/insights/brain-computer-interfaces) by Matias Salonen and Martin Krag, used with permission.
+Source: [Brain-Computer Interfaces: Exploring the Last Frontier](https://byfounders.vc/insights/brain-computer-interfaces)
