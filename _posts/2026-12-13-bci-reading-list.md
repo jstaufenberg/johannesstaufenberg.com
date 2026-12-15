@@ -9,6 +9,7 @@ The pieces I point people to when they want to understand where brain-computer i
 ## Big-picture explainers
 
 - [Neuralink and the Brain's Magical Future](https://waitbutwhy.com/2017/04/neuralink.html) — Tim Urban, Wait But Why, 2017. A very long, illustrated primer on the brain, neural interfaces and the case for high-bandwidth implants.
+- [The State of NeuroTech: Unlocking Minds & New Markets](https://datarootlabs.com/blog/the-state-of-neurotech-unlocking-minds-and-new-markets) — Yuliya Sychikova and Ivan Didur, DataRoot Labs, 2023. A survey of neurotech's subfields, the market, and the startups and funding rounds behind it.
 - [Building Brain-Computer Interfaces](https://research.contrary.com/foundations-and-frontiers/brain-computer-interfaces) — Contrary Research, 2024. How BCIs sense the brain, the surgical and materials limits, and what's realistic.
 - [Brain-Computer Interfaces: Exploring the Last Frontier](https://byfounders.vc/insights/brain-computer-interfaces) — Matias Salonen and Martin Krag, byFounders, 2025. An investor's map of the field, and why the most useful applications still need implants.
 - [Brain-computer interfaces](https://worksinprogress.co/issue/brain-computer-interfaces/) — Works in Progress, 2025. A century of history, from the first EEG to today's implants, and how close the field is to approved devices.
