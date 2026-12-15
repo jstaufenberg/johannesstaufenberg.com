@@ -14,6 +14,7 @@ The pieces I point people to when they want to understand where brain-computer i
 - [Brain-Computer Interfaces: Exploring the Last Frontier](https://byfounders.vc/insights/brain-computer-interfaces) — Matias Salonen and Martin Krag, byFounders, 2025. An investor's map of the field, and why the most useful applications still need implants.
 - [Brain-computer interfaces](https://worksinprogress.co/issue/brain-computer-interfaces/) — Works in Progress, 2025. A century of history, from the first EEG to today's implants, and how close the field is to approved devices.
 - [A Primer on Investing in Brain-Computer Interfaces](https://hamrah.substack.com/p/a-primer-on-investing-in-brain-computer) — Armin Hamrah, Substack, 2025. How to sort the BCI market, and what an investor should look for in a startup.
+- [What actually matters in neurotech startups (and what doesn't)](https://www.lesswrong.com/posts/Bn8CNvEHbKg2KPkvD/what-actually-matters-in-neurotech-startups-and-what-doesn-t) — Abhishaike Mahajan, LessWrong, 2026. The questions that separate good neurotech companies from impressive-sounding ones, and why implants don't always win.
 
 ## Reporting
 

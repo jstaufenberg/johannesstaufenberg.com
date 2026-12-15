@@ -51,7 +51,7 @@ const ROWS = [
      ["Paradromics","paradromics.com","High-bandwidth implant for speech"],
      ["Precision Neuroscience","precisionneuro.io","Thin-film electrodes on the brain's surface"],
      ["Blackrock Neurotech","blackrockneurotech.com","Utah arrays, used in most BCI research"],
-     ["Echo Neurotechnologies","echo.bio","Implant that decodes speech"],
+     ["Kaon","kaon.bio","Wireless implant that decodes speech (formerly Echo Neurotechnologies)"],
      ["Axoft","axoft.us","Soft implant that moves with the brain"]],
     [["Cortigent","cortigent.com","Visual cortex implant for blindness"]],
     [["NeuroPace","neuropace.com","Responsive stimulation that stops seizures"],
@@ -102,7 +102,7 @@ const ROWS = [
      ["Prophetic","propheticai.co","EEG-timed ultrasound for lucid dreams"]]
   ]]
 ];
-const NOLOGO = new Set(["echo.bio"]);
+const NOLOGO = new Set(["kaon.bio"]);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const chip = ([n,d,w]) => `<a class="co" href="https://${esc(d)}" target="_blank" rel="noopener" title="${esc(w)}">${NOLOGO.has(d) ? `<i>${esc(n[0])}</i>` : `<img src="../images/logos/${esc(d)}.png" alt="" loading="lazy">`}<span>${esc(n)}</span></a>`;
 let html = `<div class="ch"></div>` + COLS.map(([t,s]) => `<div class="ch"><b>${t}</b>${s}</div>`).join("");
