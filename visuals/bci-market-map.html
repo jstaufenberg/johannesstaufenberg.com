@@ -76,6 +76,11 @@ const ROWS = [
   ["Worn outside the body", "Headsets, headbands, earbuds and wearables", [
     [["Kernel","kernel.com","Light-based brain imaging headset"],
      ["Brill Neurotech","brillneurotech.com","Infrared-light headset that reads brain activity for computer input"],
+     ["Conduit","condu.it","Headset and AI models that turn thoughts into text"],
+     ["Sabi","sabi.com","EEG beanie that turns inner speech into text"],
+     ["MindPortal","mindportal.com","Optical (fNIRS) thought-to-text for AI assistants"],
+     ["Alljoined","alljoined.com","EEG decoding models for images and text"],
+     ["Bridge Neurotech","bridgeneurotech.com","Wearable ultrasound that reads brain activity through the skull"],
      ["Emotiv","emotiv.com","EEG headsets for research and work"],
      ["Neurable","neurable.com","EEG headphones that track focus"],
      ["Neurosity","neurosity.co","Crown EEG headset"],
@@ -100,10 +105,11 @@ const ROWS = [
      ["BrainQ","brainqtech.com","Electromagnetic therapy for stroke recovery"]],
     [["Neuroelectrics","neuroelectrics.com","EEG with brain stimulation"],
      ["Elemind","elemindtech.com","Headband that times sound to brainwaves for sleep"],
-     ["Prophetic","propheticai.co","EEG-timed ultrasound for lucid dreams"]]
+     ["Prophetic","propheticai.co","EEG-timed ultrasound for lucid dreams"],
+     ["Gestala","gestala.com","Ultrasound that reads and stimulates deep brain circuits"]]
   ]]
 ];
-const NOLOGO = new Set(["kaon.bio"]);
+const NOLOGO = new Set(["kaon.bio","mindportal.com"]);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const chip = ([n,d,w]) => `<a class="co" href="https://${esc(d)}" target="_blank" rel="noopener" title="${esc(w)}">${NOLOGO.has(d) ? `<i>${esc(n[0])}</i>` : `<img src="../images/logos/${esc(d)}.png" alt="" loading="lazy">`}<span>${esc(n)}</span></a>`;
 let html = `<div class="ch"></div>` + COLS.map(([t,s]) => `<div class="ch"><b>${t}</b>${s}</div>`).join("");
