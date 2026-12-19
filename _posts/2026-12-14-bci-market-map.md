@@ -2,7 +2,7 @@
 title: "BCI market map"
 date: 2026-12-14 17:00:00 -0800
 kind: Visual
-summary: "46 companies on one map: where the device sits, and whether it reads the brain, stimulates it, or both."
+summary: "47 companies on one map: where the device sits, and whether it reads the brain, stimulates it, or both."
 embed: visuals/bci-market-map.html
 ---
 
