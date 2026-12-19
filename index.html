@@ -145,6 +145,25 @@ footer{margin-top:56px;padding-top:14px;border-top:1px solid var(--line2);font-s
 </footer>
 </div>
 
+<style>
+#vc{position:fixed;right:8px;bottom:6px;font-size:10px;color:var(--mute);opacity:.25;pointer-events:none;font-variant-numeric:tabular-nums}
+</style>
+<span id="vc" aria-hidden="true"></span>
+<script>
+{
+// Unique visitors (one per browser), counted by abacus.jasoncameron.dev.
+let seen = false;
+try { seen = !!localStorage.getItem("vc-seen"); } catch(e){}
+fetch(`https://abacus.jasoncameron.dev/${seen ? "get" : "hit"}/johannesstaufenberg.com/visitors`)
+  .then(r => r.ok ? r.json() : Promise.reject())
+  .then(d => {
+    if (typeof d.value !== "number") return;
+    document.getElementById("vc").textContent = d.value;
+    if (!seen) try { localStorage.setItem("vc-seen", "1"); } catch(e){}
+  }).catch(() => {});
+}
+</script>
+
 <script>
 {
 // Posts live in the _posts folder, one Markdown file each. GitHub Pages turns them into posts.json.
